@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tokyo 42</title>
+<meta name="apple-mobile-web-app-title" content="Tokyo 42">
+<meta name="theme-color" content="#000000">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta property="og:title" content="Tokyo 42">
+<meta property="og:description" content="Training, food, sleep and body log for the Tokyo Marathon">
+<meta property="og:image" content="https://gordonchen10102.github.io/tokyo42/icon-512.png">
+<script>
+// Opened from the home-screen icon (?go=1): show the app full screen inside this page,
+// so the phone treats it like an app (no address bar or browser buttons).
+var APP_URL = 'https://script.google.com/macros/s/AKfycbz47d0l68jMFSwPw6N_aYThYKGOpKhtCSPASXCefuDLEBpeFCgU3kKZ4q571Y2_-fXn/exec';
+var APP = /[?&]go=1/.test(location.search);
+if (APP) document.documentElement.className = 'app';
+</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#000;color:#eef0f4;
+  font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC",sans-serif;padding:24px}
+.card{max-width:380px;width:100%;text-align:center}
+.logo{width:120px;height:120px;border-radius:27px;margin:0 auto 14px;display:block;box-shadow:0 0 0 1px #262a33}
+h1{margin:0;font-size:30px;letter-spacing:-.4px}
+h1 span{color:#ff5a36}
+.tag{margin:4px 0 22px;color:#8b93a3}
+.open{display:block;background:#ff5a36;color:#fff;text-decoration:none;font-size:18px;font-weight:800;padding:15px;border-radius:14px}
+.open:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.tip{margin-top:24px;background:#181b22;border:1px solid #262a33;border-radius:18px;padding:16px 18px;text-align:left;font-size:15px}
+.tip b{color:#ff8a6b}
+.tip p{margin:0 0 8px}
+.tip p:last-child{margin:0}
+html.app,html.app body{margin:0;padding:0;height:100%;overflow:hidden;background:#0f1115}
+html.app body{display:block}
+html.app .card{display:none}
+#app{position:fixed;inset:0;width:100%;height:100%;border:0;display:none;padding-top:env(safe-area-inset-top);box-sizing:border-box;background:#0f1115}
+html.app #app{display:block}
+</style>
+</head>
+<body>
+<iframe id="app" title="Tokyo 42" allow="camera; clipboard-write"></iframe>
+<main class="card">
+  <img class="logo" src="icon-192.png" alt="Tokyo 42">
+  <h1>Tokyo <span>42</span></h1>
+  <p class="tag">Training, food, sleep and body log · Tokyo Marathon, Mar 7 2027</p>
+  <a class="open" id="openLink" href="#">Open Tokyo 42</a>
+  <section class="tip" aria-label="Add to home screen">
+    <p><b>Put Tokyo 42 on your home screen</b></p>
+    <p id="ios"><b>iPhone:</b> open this page in Safari, tap Share <span aria-hidden="true">⬆︎</span>, then <b>Add to Home Screen</b>.</p>
+    <p id="android"><b>Android:</b> tap the menu <span aria-hidden="true">⋮</span>, then <b>Add to Home screen</b>.</p>
+  </section>
+</main>
+<script>
+document.getElementById('openLink').href = APP_URL;
+if (APP) document.getElementById('app').src = APP_URL;
+// Save the address as "?go=1" so the home-screen icon opens straight into the app.
+try { if (!/[?&]go=1/.test(location.search)) history.replaceState(null, '', location.pathname + '?go=1'); } catch (e) {}
+var ua = navigator.userAgent;
+if (/iPhone|iPad|iPod/.test(ua)) document.getElementById('android').hidden = true;
+else if (/Android/.test(ua)) document.getElementById('ios').hidden = true;
+</script>
+</body>
+</html>
