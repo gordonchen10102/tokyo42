@@ -9,18 +9,17 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta property="og:title" content="Tokyo 42">
 <meta property="og:description" content="Training, food, sleep and body log for the Tokyo Marathon">
 <meta property="og:image" content="https://gordonchen10102.github.io/tokyo42/icon-512.png">
 <script>
-// Opened from the home-screen icon (?go=1): show the app full screen inside this page,
-// so the phone treats it like an app (no address bar or browser buttons).
+// Opened from the home-screen icon (?go=1): go straight to the app in Safari.
+// (The app is private to your Google account, so it must open in Safari where you're
+// signed in to Google — inside a frame Safari hides your sign-in and the app can't load.)
 var APP_URL = 'https://script.google.com/macros/s/AKfycbz47d0l68jMFSwPw6N_aYThYKGOpKhtCSPASXCefuDLEBpeFCgU3kKZ4q571Y2_-fXn/exec';
 var APP = /[?&]go=1/.test(location.search);
-if (APP) document.documentElement.className = 'app';
+if (APP) { document.documentElement.className = 'app'; location.replace(APP_URL); }
 </script>
 <style>
 *{box-sizing:border-box}
@@ -40,12 +39,12 @@ h1 span{color:#ff5a36}
 html.app,html.app body{margin:0;padding:0;height:100%;overflow:hidden;background:#0f1115}
 html.app body{display:block}
 html.app .card{display:none}
-#app{position:fixed;inset:0;width:100%;height:100%;border:0;display:none;padding-top:env(safe-area-inset-top);box-sizing:border-box;background:#0f1115}
-html.app #app{display:block}
+#app{display:none;position:fixed;inset:0;place-items:center;color:#8b93a3;background:#0f1115}
+html.app #app{display:grid}
 </style>
 </head>
 <body>
-<iframe id="app" title="Tokyo 42" allow="camera; clipboard-write"></iframe>
+<div id="app">Opening Tokyo 42…</div>
 <main class="card">
   <img class="logo" src="icon-192.png" alt="Tokyo 42">
   <h1>Tokyo <span>42</span></h1>
@@ -59,7 +58,6 @@ html.app #app{display:block}
 </main>
 <script>
 document.getElementById('openLink').href = APP_URL;
-if (APP) document.getElementById('app').src = APP_URL;
 // Save the address as "?go=1" so the home-screen icon opens straight into the app.
 try { if (!/[?&]go=1/.test(location.search)) history.replaceState(null, '', location.pathname + '?go=1'); } catch (e) {}
 var ua = navigator.userAgent;
