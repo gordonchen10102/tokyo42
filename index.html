@@ -5,21 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tokyo 42</title>
 <meta name="apple-mobile-web-app-title" content="Tokyo 42">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#000000">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta property="og:title" content="Tokyo 42">
 <meta property="og:description" content="Training, food, sleep and body log for the Tokyo Marathon">
 <meta property="og:image" content="https://gordonchen10102.github.io/tokyo42/icon-512.png">
 <script>
-// Opened from the home-screen icon (?go=1): go straight to the app in Safari.
-// (The app is private to your Google account, so it must open in Safari where you're
-// signed in to Google — inside a frame Safari hides your sign-in and the app can't load.)
+// Opened from the home-screen icon (?go=1): show the app full screen inside this page.
+// The app needs your private key (APP_KEY in Apps Script). It's asked once and kept on this phone only.
 var APP_URL = 'https://script.google.com/macros/s/AKfycbz47d0l68jMFSwPw6N_aYThYKGOpKhtCSPASXCefuDLEBpeFCgU3kKZ4q571Y2_-fXn/exec';
 var APP = /[?&]go=1/.test(location.search);
-if (APP) { document.documentElement.className = 'app'; location.replace(APP_URL); }
+function getKey() { try { return localStorage.getItem('t42key') || ''; } catch (e) { return ''; } }
+if (APP) document.documentElement.className = getKey() ? 'app' : 'app needkey';
 </script>
 <style>
 *{box-sizing:border-box}
@@ -39,12 +41,25 @@ h1 span{color:#ff5a36}
 html.app,html.app body{margin:0;padding:0;height:100%;overflow:hidden;background:#0f1115}
 html.app body{display:block}
 html.app .card{display:none}
-#app{display:none;position:fixed;inset:0;place-items:center;color:#8b93a3;background:#0f1115}
-html.app #app{display:grid}
+#app{position:fixed;left:0;right:0;top:env(safe-area-inset-top);bottom:env(safe-area-inset-bottom);width:100%;height:calc(100% - env(safe-area-inset-top) - env(safe-area-inset-bottom));border:0;display:none;background:#0f1115}
+html.app #app{display:block}
+#keyBox{display:none;position:fixed;inset:0;place-items:center;padding:24px;background:#0f1115;text-align:center}
+html.needkey #keyBox{display:grid}
+html.needkey #app{display:none}
+#keyBox input{width:100%;max-width:300px;background:#181b22;border:1px solid #262a33;color:#eef0f4;border-radius:12px;padding:14px;font-size:18px;text-align:center;margin:14px 0}
+#keyBox button{width:100%;max-width:300px;background:#ff5a36;color:#fff;border:0;border-radius:12px;padding:14px;font-size:17px;font-weight:800}
+.alt{display:block;margin-top:14px;color:#8b93a3;font-size:14px}
 </style>
 </head>
 <body>
-<div id="app">Opening Tokyo 42…</div>
+<iframe id="app" title="Tokyo 42" allow="camera; clipboard-write"></iframe>
+<div id="keyBox"><div>
+  <img class="logo" src="icon-192.png" alt="">
+  <h1>Tokyo <span>42</span></h1>
+  <p class="tag">Enter your app key once. It stays on this phone.</p>
+  <input id="keyIn" type="password" autocomplete="off" placeholder="App key">
+  <button id="keySave">Open Tokyo 42</button>
+</div></div>
 <main class="card">
   <img class="logo" src="icon-192.png" alt="Tokyo 42">
   <h1>Tokyo <span>42</span></h1>
@@ -57,7 +72,17 @@ html.app #app{display:grid}
   </section>
 </main>
 <script>
-document.getElementById('openLink').href = APP_URL;
+function appSrc() { var k = getKey(); return APP_URL + (k ? '?k=' + encodeURIComponent(k) : ''); }
+document.getElementById('openLink').href = appSrc();
+if (APP && getKey()) document.getElementById('app').src = appSrc();
+document.getElementById('keySave').onclick = function () {
+  var k = document.getElementById('keyIn').value.trim(); if (!k) return;
+  try { localStorage.setItem('t42key', k); } catch (e) {}
+  document.documentElement.className = 'app';
+  document.getElementById('app').src = appSrc();
+};
+// Typed the key wrong? Open the page with ?reset=1 to enter it again.
+if (/[?&]reset=1/.test(location.search)) { try { localStorage.removeItem('t42key'); } catch (e) {} location.replace(location.pathname + '?go=1'); }
 // Save the address as "?go=1" so the home-screen icon opens straight into the app.
 try { if (!/[?&]go=1/.test(location.search)) history.replaceState(null, '', location.pathname + '?go=1'); } catch (e) {}
 var ua = navigator.userAgent;

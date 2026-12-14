@@ -2,7 +2,7 @@
   "name": "Tokyo 42",
   "short_name": "Tokyo 42",
   "start_url": "./?go=1",
-  "display": "browser",
+  "display": "standalone",
   "background_color": "#000000",
   "theme_color": "#000000",
   "icons": [
