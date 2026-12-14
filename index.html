@@ -21,8 +21,8 @@
 var APP_URL = 'https://script.google.com/macros/s/AKfycbz47d0l68jMFSwPw6N_aYThYKGOpKhtCSPASXCefuDLEBpeFCgU3kKZ4q571Y2_-fXn/exec';
 var APP = /[?&]go=1/.test(location.search);
 function getKey() { try { return localStorage.getItem('t42key') || ''; } catch (e) { return ''; } }
-// No key needed unless you turn one on: open ?setkey=1 once to enter it.
-var ASK = /[?&]setkey=1/.test(location.search);
+// The app is locked with your app key: it's asked once (or again with ?setkey=1) and kept on this phone.
+var ASK = /[?&]setkey=1/.test(location.search) || (APP && !getKey());
 if (APP || ASK) document.documentElement.className = ASK ? 'app needkey' : 'app';
 </script>
 <style>
